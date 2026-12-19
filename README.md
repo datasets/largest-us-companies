@@ -1,4 +1,4 @@
-The 500 largest US-headquartered companies listed on US exchanges, ranked by 2025 revenue from their SEC filings, with growth and net income. Amazon took in $717 billion, just ahead of Walmart's $713 billion. Built from the SEC's XBRL financial data.
+Amazon took in $717 billion of revenue in 2025, just ahead of Walmart's $713 billion. The 500 largest US-headquartered companies listed on US exchanges, ranked by 2025 revenue from their SEC filings, with growth and net income. Built from the SEC's XBRL financial data.
 
 This is a frozen snapshot, retrieved on 19 December 2026 (see Upkeep).
 
