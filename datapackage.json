@@ -1,0 +1,198 @@
+{
+  "name": "largest-us-companies",
+  "title": "Largest US companies by revenue",
+  "description": "The 500 largest US-headquartered companies listed on US exchanges, ranked by 2025 revenue from their SEC filings, with growth and net income. Amazon took in $717 billion, just ahead of Walmart's $713 billion.",
+  "keywords": [
+    "largest us companies",
+    "companies by revenue",
+    "us 500 companies",
+    "biggest companies in america",
+    "sec filings revenue",
+    "company net income"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Public domain: facts from public SEC filings (EDGAR XBRL), distributed by the SEC without restriction; facts are not copyrightable.",
+      "path": "https://www.sec.gov/privacy#dissemination"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SEC EDGAR XBRL frames API (us-gaap Revenues, RevenuesNetOfInterestExpense, RevenueFromContractWithCustomer..., NetIncomeLoss, NetIncomeLossAvailableToCommonStockholdersBasic, ProfitLoss; CY2024, CY2025)",
+      "path": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
+    },
+    {
+      "title": "SEC company tickers and exchanges",
+      "path": "https://www.sec.gov/files/company_tickers_exchange.json"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-19"
+  },
+  "status": "enriched",
+  "resources": [
+    {
+      "path": "data/largest-us-companies.csv",
+      "name": "companies",
+      "title": "Largest US-listed, US-headquartered companies by 2025 revenue",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "rank"
+        ],
+        "fields": [
+          {
+            "name": "rank",
+            "type": "integer",
+            "description": "Rank by 2025 revenue (1 = largest)."
+          },
+          {
+            "name": "company",
+            "type": "string",
+            "description": "Company name as filed with the SEC."
+          },
+          {
+            "name": "ticker",
+            "type": "string",
+            "description": "Stock ticker (one per company)."
+          },
+          {
+            "name": "exchange",
+            "type": "string",
+            "description": "US exchange the ticker is listed on."
+          },
+          {
+            "name": "cik",
+            "type": "integer",
+            "description": "SEC Central Index Key."
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "description": "US state of the company's business address (two-letter code)."
+          },
+          {
+            "name": "fiscal_year_end",
+            "type": "date",
+            "description": "End of the fiscal year counted as 2025: the one the SEC assigns to calendar 2025, usually ending nearest 31 December."
+          },
+          {
+            "name": "revenue_usd",
+            "type": "integer",
+            "description": "Revenue for that fiscal year, US dollars (total Revenues where reported, else revenues net of interest expense, else revenue from contracts with customers).",
+            "unit": "USD"
+          },
+          {
+            "name": "revenue_prior_year_usd",
+            "type": "integer",
+            "description": "Revenue for the fiscal year before, same concept where reported, US dollars.",
+            "unit": "USD"
+          },
+          {
+            "name": "revenue_growth_pct",
+            "type": "number",
+            "description": "Change in revenue on the year before, percent.",
+            "unit": "percent"
+          },
+          {
+            "name": "net_income_usd",
+            "type": "integer",
+            "description": "Net income for the 2025 fiscal year, US dollars (net income attributable to the company, else income available to common shareholders, else profit including minority interests); empty where the filing's tag is mis-scaled.",
+            "unit": "USD"
+          },
+          {
+            "name": "revenue_concept",
+            "type": "string",
+            "description": "US GAAP XBRL concept the revenue figure comes from."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "top20",
+      "title": "Amazon took in $717 billion in 2025, just ahead of Walmart's $713 billion",
+      "description": "Revenue in the 2025 fiscal year, billions of US dollars, for the 20 largest US-headquartered companies listed on US exchanges, from SEC filings. Fiscal years differ: Walmart's runs to January 2026, Apple's to September 2025.",
+      "resources": [
+        "companies"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 460,
+        "transform": [
+          {
+            "filter": "toNumber(datum.rank) <= 20"
+          },
+          {
+            "calculate": "toNumber(datum.revenue_usd) / 1e9",
+            "as": "bn"
+          },
+          {
+            "calculate": "toNumber(datum.rank)",
+            "as": "r"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "color": "#111827"
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 4
+            },
+            "encoding": {
+              "text": {
+                "field": "bn",
+                "type": "quantitative",
+                "format": ",.0f"
+              }
+            }
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "ticker",
+            "type": "nominal",
+            "title": null,
+            "sort": {
+              "field": "r",
+              "op": "min",
+              "order": "ascending"
+            }
+          },
+          "x": {
+            "field": "bn",
+            "type": "quantitative",
+            "title": "Revenue, 2025 fiscal year ($ billion)"
+          },
+          "tooltip": [
+            {
+              "field": "company",
+              "title": "Company"
+            },
+            {
+              "field": "bn",
+              "title": "Revenue ($bn)",
+              "format": ",.1f"
+            },
+            {
+              "field": "fiscal_year_end",
+              "title": "Fiscal year end"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
