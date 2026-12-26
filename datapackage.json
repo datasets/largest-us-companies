@@ -136,6 +136,10 @@
           {
             "calculate": "toNumber(datum.rank)",
             "as": "r"
+          },
+          {
+            "calculate": "datum.ticker === 'AMZN' ? 'Amazon' : datum.ticker === 'WMT' ? 'Walmart' : datum.ticker === 'UNH' ? 'UnitedHealth' : datum.ticker === 'AAPL' ? 'Apple' : datum.ticker === 'MCK' ? 'McKesson' : datum.ticker === 'CVS' ? 'CVS Health' : datum.ticker === 'XOM' ? 'Exxon Mobil' : datum.ticker === 'COR' ? 'Cencora' : datum.ticker === 'MSFT' ? 'Microsoft' : datum.ticker === 'COST' ? 'Costco' : datum.ticker === 'CI' ? 'Cigna' : datum.ticker === 'CAH' ? 'Cardinal Health' : datum.ticker === 'NVDA' ? 'Nvidia' : datum.ticker === 'META' ? 'Meta' : datum.ticker === 'ELV' ? 'Elevance Health' : datum.ticker === 'CNC' ? 'Centene' : datum.ticker === 'CVX' ? 'Chevron' : datum.ticker === 'F' ? 'Ford' : indexof(datum.company,'Alphabet') >= 0 ? 'Alphabet (Google)' : indexof(datum.company,'BERKSHIRE') >= 0 ? 'Berkshire Hathaway' : datum.company",
+            "as": "name"
           }
         ],
         "layer": [
@@ -162,7 +166,7 @@
         ],
         "encoding": {
           "y": {
-            "field": "ticker",
+            "field": "name",
             "type": "nominal",
             "title": null,
             "sort": {
